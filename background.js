@@ -5,6 +5,7 @@ function bodymizeA() {
 	setTimeout(bodymizeA,10000/Math.random());
 }
 function bodymizeB() {
+	let hue = Math.random() * 360;
 	document.body.style.backgroundColor= "hsl(" + hue + "deg, " + (Math.random() * 85 + 15) + "%, " + (Math.random() * 10 + (displayMode === "light" ? 0 : 90)) + "%)";
 	setTimeout(bodymizeB,10000/Math.random());
 }
@@ -42,4 +43,3 @@ function darkMode() {
 lightMode();
 setTimeout(bodymizeA, 10000/Math.random());
 setTimeout(bodymizeB, 10000/Math.random());
-ligh
