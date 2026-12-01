@@ -39,5 +39,7 @@ function darkMode() {
 		Array.from(document.getElementsByClassName(user + "-BG")).forEach(x => x.style["background-color"] = editColors.dark[user]);
 	}
 }
+lightMode();
 setTimeout(bodymizeA, 10000/Math.random());
 setTimeout(bodymizeB, 10000/Math.random());
+ligh
