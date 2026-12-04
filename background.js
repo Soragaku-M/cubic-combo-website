@@ -40,6 +40,14 @@ function darkMode() {
 		Array.from(document.getElementsByClassName(user + "-BG")).forEach(x => x.style["background-color"] = editColors.dark[user]);
 	}
 }
+function memory() {
+	if (Math.random()<0.0078125) {
+		document.getElementById("memory0001").hidden = false;
+	} else {
+		document.getElementById("memory0001").hidden = true;
+	}
+}
+memory()
 lightMode();
 setTimeout(bodymizeA, 10000/Math.random());
 setTimeout(bodymizeB, 10000/Math.random());
