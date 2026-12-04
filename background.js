@@ -6,7 +6,7 @@ function bodymizeA() {
 }
 function bodymizeB() {
 	let hue = Math.random() * 360;
-	document.body.style.backgroundColor= "hsl(" + hue + "deg, " + (Math.random() * 85 + 15) + "%, " + (Math.random() * 10 + (displayMode === "light" ? 0 : 90)) + "%)";
+	document.body.style.color= "hsl(" + hue + "deg, " + (Math.random() * 85 + 15) + "%, " + (Math.random() * 10 + (displayMode === "light" ? 0 : 90)) + "%)";
 	setTimeout(bodymizeB,10000/Math.random());
 }
 const editColors = {
