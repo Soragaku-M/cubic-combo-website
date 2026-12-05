@@ -14,3 +14,13 @@ function ranint(min, max) {
 function popRandom(array) {
     return array.splice(ranint(0, array.length - 1), 1)[0];
 }
+
+// Sorts an array by a function.
+function sortBy(array, value) {
+    return array.map(x => [x, value(x)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+
+// Randomises an array.
+function shuffle(array) {
+    return sortBy(array, () => Math.random());
+}
