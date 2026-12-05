@@ -1,0 +1,18 @@
+.room {
+    display: none;
+}
+.door {
+    background-color: #996600;
+    color: #ffffff;
+    cursor: pointer;
+    height: 30px;
+    width: 150px;
+    border-style: solid;
+    border-radius: 15px;
+    border-width: 2px;
+    border-color: #663300;
+}
+.link { /* Simulates an <a href>, but for links that go to another room. */
+    text-decoration: underline;
+    cursor: pointer;
+}
