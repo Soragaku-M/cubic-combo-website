@@ -3,15 +3,15 @@ var displayMode = "light";
 function bodymizeA() {
 	let hue = Math.random() * 360;
 	document.body.style.backgroundColor= "hsl(" + hue + "deg, " + (Math.random() * 85 + 15) + "%, " + (Math.random() * 10 + (displayMode === "light" ? 90 : 0)) + "%)";
-	setTimeout(bodymizeA,10000/Math.random());
+	setTimeout(bodymizeA,1000+59000*Math.random());
 }
 function bodymizeB() {
 	let hue = Math.random() * 360;
 	document.body.style.color= "hsl(" + hue + "deg, " + (Math.random() * 85 + 15) + "%, " + (Math.random() * 10 + (displayMode === "light" ? 0 : 90)) + "%)";
-	setTimeout(bodymizeB,10000/Math.random());
+	setTimeout(bodymizeB,1000+59000*Math.random());
 }
-setTimeout(bodymizeA, 10000/Math.random());
-setTimeout(bodymizeB, 10000/Math.random());
+setTimeout(bodymizeA, 1000+59000*Math.random());
+setTimeout(bodymizeB, 1000+59000*Math.random());
 
 const editColors = {
 	light: {

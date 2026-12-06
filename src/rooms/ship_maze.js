@@ -45,6 +45,8 @@ function generateShipMaze() {
     roomsToPairwiseConnect.splice(0, 2);
   }
   const extraRoomContent = {
+	1: "<span id=\"cubicRandom33\"></span>",
+	2: "<span id=\"cubicRandom34\"></span>",
     3: "<p class=\"xhwzwka\">Welcome to Room 03! Are you looking for the memory?</p>",
     7: "<p style=\"color: #8000ff;\">ausbergines</span>",
     8: "<p class=\"Soragaku\">Who put ausbergines in room 7</span>",
