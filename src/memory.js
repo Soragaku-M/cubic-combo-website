@@ -23,7 +23,7 @@ function rotate4D() {
 		document.getElementById("memory0004").hidden = true;
 	}
 	document.getElementById("cubicRandom"+comboSlot1.toString()).innerHTML=""
-	comboSlot1 = Math.floor(Math.random()*34)+1
+	comboSlot1 = Math.floor(Math.random()*77)+1
 	document.getElementById("cubicRandom"+comboSlot1.toString()).innerHTML=`<div class="Soragaku" style="color: #0ff; background-color: white; width: fit-content; font-family: Arial;">
 		<table>
 		<tr>
