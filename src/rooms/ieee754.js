@@ -7,9 +7,9 @@ var out = "";
 var u = -1023;
 var mantissa;
 
-if(isNaN(a)) out = "That is not a number dum dum!";
-else if(Math.abs(a)==Infinity) out = "That is "+a+".";
-else if(a<2**-1023) mantissa = (a/2**-1023);
+if(isNaN(a)) {out = "That is not a number dum dum!"; return;}
+else if(Math.abs(a)==Infinity) {out = "That is "+a+"."; return;}
+else if(Math.abs(a)<2**-1023) mantissa = (a/2**-1023);
 else {
   while(u<1024 && Math.abs(a)>=2**u) {u++;}
   u--;
