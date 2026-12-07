@@ -15,6 +15,7 @@
     <script type="text/javascript" src="src/rooms/ship_maze.js" defer></script>
     <script type="text/javascript" src="src/rooms/systemlink.js" defer></script>
     <script type="text/javascript" src="src/rooms/z_points.js" defer></script>
+    <script type="text/javascript" src="src/rooms/ieee754.js" defer></script>
 	  <script type="text/javascript" src="src/memory.js" defer></script>
     <script type="text/javascript" src="src/initialize.js" defer></script>
     <div class="room" id="room_entrance">
@@ -133,6 +134,7 @@
       </div>
       <span id="cubicRandom32"></span>
       <button class="door" data-destination="Calendar"></button>
+      <button class="door" data-destination="IEEE 754"></button>
     </div>
     <div class="room" id="room_calendar">
 	<span id="cubicRandom78"></span>
@@ -153,6 +155,17 @@
         The current date is <span id="calendarGremorianDate" style="font-weight: 700;"></span>.<span id="cubicRandom91"></span>
         The current time is <span id="calendarGremorianTime" style="font-weight: 700;"></span>.<span id="cubicRandom92"></span>
       </div>
+    </div>
+    <div class="room" id="room_ieee_754">
+	<span id="cubicRandom93"></span>
+      <button class="door" data-destination="Poem"></button>
+	  <span id="cubicRandom94"></span>
+		<h2 style="text-align: center;" class="xhwzwka">IEEE 754 Calculator</h6>
+	    <label for="ieee754" class="xhwzwka">Enter a number here:<span id="cubicRandom95"></span></p>
+		<input id="ieee754">
+        <button type="button" onclick="calculate();">Calculate!</button><span id="cubicRandom96"></span>
+		<br>
+		<p class="xhwzwka"><strong id="ieee754_result"></strong></p>
     </div>
     <div class="room" id="room_systemlink" style="font-family: 'Courier New', Courier, monospace;">
       <div id="systemlinkContainer"></div>
