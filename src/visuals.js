@@ -34,7 +34,7 @@ function lightMode() {
 		Array.from(document.getElementsByClassName(user)).forEach(x => x.style.color = editColors.light[user]);
 		Array.from(document.getElementsByClassName(user + "-BG")).forEach(x => x.style["background-color"] = editColors.light[user]);
 	}
-	document.getElementById("cubicLogo").innerHTML="<img style=\"height: 50px;\" src=\"img\\LogoLight.png\">"
+	document.getElementById("cubicLogo").src = "img/LogoLight.png"
 }
 function darkMode() {
 	displayMode = "dark";
@@ -44,16 +44,21 @@ function darkMode() {
 		Array.from(document.getElementsByClassName(user)).forEach(x => x.style.color = editColors.dark[user]);
 		Array.from(document.getElementsByClassName(user + "-BG")).forEach(x => x.style["background-color"] = editColors.dark[user]);
 	}
-	document.getElementById("cubicLogo").innerHTML="<img style=\"height: 50px;\" src=\"img\\LogoDark.png\">"
+	document.getElementById("cubicLogo").src = "img/LogoDark.png"
 }
-
 var currentRoom;
 // Hides the current room, and opens another one.
 function enterRoom(id) {
+	console.log(id);
 	if (currentRoom !== undefined) {
 		document.getElementById("room_" + currentRoom).style.display = "none";
 	}
 	currentRoom = id;
 	document.getElementById("room_" + id).style.display = "inline-block";
+	// If this room is part of the mapa, add it to the list of seen rooms.
+	let mapId = mapRoomToId[id];
+	if (mapId !== undefined) {
+		console.log(mapId);
+		storage.mapRoomsSeen[Math.floor(mapId / 32)] ^= 2 ** (mapId % 32);
+	}
 }
-enterRoom("entrance");

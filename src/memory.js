@@ -8,11 +8,6 @@ function rotate4D() {
 	} else {
 		document.getElementById("memory0001").hidden = true;
 	}
-	if (Math.random()<0.25) {
-		document.getElementById("memory0002").hidden = false;
-	} else {
-		document.getElementById("memory0002").hidden = true;
-	}
 	if (Math.random()<0.0078125) {
 		document.getElementById("memory0003").hidden = false;
 	} else {
@@ -46,4 +41,3 @@ function rotate4D() {
 		</table>
       </div>`
 }
-rotate4D();

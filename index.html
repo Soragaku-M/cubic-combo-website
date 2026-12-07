@@ -7,18 +7,23 @@
 		<link rel="stylesheet" type="text/css" href="interface.css" />
   </head>
   <body>
-  <span id="cubicLogo"><img style="height: 50px;" src="img\LogoLight.png"></span>
-  
+    <img id="cubicLogo" style="height: 50px; display: block;" src="img\LogoLight.png">
+    <!-- Keep utility first always (utility is pure )-->
     <script type="text/javascript" src="src/utility.js" defer></script>
+    <!-- Then other non-room scripts except initialize (which may refer to utility) -->
+	  <script type="text/javascript" src="src/memory.js" defer></script>
+    <script type="text/javascript" src="src/persistent_data.js" defer></script>
     <script type="text/javascript" src="src/visuals.js" defer></script>
+    <!-- Then room scripts (which may refer to any of the previous, but not to each other )-->
     <script type="text/javascript" src="src/rooms/calendar.js" defer></script>
+    <script type="text/javascript" src="src/rooms/map.js" defer></script>
     <script type="text/javascript" src="src/rooms/ship_maze.js" defer></script>
     <script type="text/javascript" src="src/rooms/systemlink.js" defer></script>
     <script type="text/javascript" src="src/rooms/z_points.js" defer></script>
-	  <script type="text/javascript" src="src/memory.js" defer></script>
+    <!-- Then initialize -->
     <script type="text/javascript" src="src/initialize.js" defer></script>
     <div class="room" id="room_entrance">
-	<span id="cubicRandom1"></span>
+	  <span id="cubicRandom1"></span>
       <h1 class="Soragaku-BG"> Welcome to Cubic Combo Website!</h1>
       <div id="memory0001" style="border: 2px solid #888; font-family: Arial;"> 
 	      <span id="cubicRandom2"></span>
@@ -51,6 +56,8 @@
         <span class="alemaninc">I don't know. I didn't create myself.</span>
       </div>
   	  <span style="font-family: Verdana;">Just a reminder to bring extra clothing to school tommorow. - Soragaku-M</span>
+      <p class="alemaninc">How about a map of the Newer OMCCDV World?</p>
+      <button class="door" data-ext-destination="Map Room" data-int-destination="map"></button>
     </div>
     <div class="room" id="room_poem">
 	    <span id="cubicRandom20"></span>
@@ -157,9 +164,15 @@
     <div class="room" id="room_systemlink" style="font-family: 'Courier New', Courier, monospace;">
       <div id="systemlinkContainer"></div>
     </div>
-	   <audio src="audio\C.mp3" id="noteC4"></audio>
-	     <audio src="audio\F.mp3" id="noteF4"></audio>
-	     <audio src="audio\G.mp3" id="noteG4"></audio>
-		   <audio src="audio\C_high.mp3" id="noteC5"></audio>
+    <div class="room" id="room_map" style="font-family: 'Courier New', Courier, monospace;">
+      <button class="door" data-destination="Entrance"></button>
+      <div style="height: 600px; width: 800px; overflow: auto;">
+        <canvas id="mapCanvas"></canvas>
+      </div>
+    </div>
+	  <audio src="audio\C.mp3" id="noteC4"></audio>
+	  <audio src="audio\F.mp3" id="noteF4"></audio>
+	  <audio src="audio\G.mp3" id="noteG4"></audio>
+		<audio src="audio\C_high.mp3" id="noteC5"></audio>
   </body>
 </html>
