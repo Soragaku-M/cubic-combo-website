@@ -30,3 +30,22 @@ function shuffle(array) {
 function ordinalNumber(num){
     return num + "<sup>" + (((num % 10 === 1) && (num %100 !== 11)) ? "st" : ((num % 10 === 2) && (num % 100 !== 12)) ? "nd" : ((num % 10 === 3) && (num % 100 !== 13)) ? "rd" : "th") + "</sup>";
 }
+
+function playNote(note) {
+	if (note==60) {
+		document.getElementById("noteC4").currentTime=0;
+		document.getElementById("noteC4").play();
+	}
+	if (note==65) {
+		document.getElementById("noteF4").currentTime=0;
+		document.getElementById("noteF4").play();
+	}
+	if (note==67) {
+		document.getElementById("noteG4").currentTime=0;
+		document.getElementById("noteG4").play();
+	}
+	if (note==72) {
+		document.getElementById("noteC5").currentTime=0;
+		document.getElementById("noteC5").play();
+	}
+}

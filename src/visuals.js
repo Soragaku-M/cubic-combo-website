@@ -34,6 +34,7 @@ function lightMode() {
 		Array.from(document.getElementsByClassName(user)).forEach(x => x.style.color = editColors.light[user]);
 		Array.from(document.getElementsByClassName(user + "-BG")).forEach(x => x.style["background-color"] = editColors.light[user]);
 	}
+	document.getElementById("cubicLogo").innerHTML="<img style=\"height: 50px;\" src=\"img\\LogoLight.png\">"
 }
 function darkMode() {
 	displayMode = "dark";
@@ -43,6 +44,7 @@ function darkMode() {
 		Array.from(document.getElementsByClassName(user)).forEach(x => x.style.color = editColors.dark[user]);
 		Array.from(document.getElementsByClassName(user + "-BG")).forEach(x => x.style["background-color"] = editColors.dark[user]);
 	}
+	document.getElementById("cubicLogo").innerHTML="<img style=\"height: 50px;\" src=\"img\\LogoDark.png\">"
 }
 
 var currentRoom;
