@@ -1,4 +1,5 @@
 // For visual-related stuff.
+"use strict";
 var displayMode = "light";
 function bodymizeA() {
 	let hue = Math.random() * 360;

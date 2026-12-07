@@ -1,4 +1,5 @@
 // Put all stuff that depends on other stuff here.
+"use strict";
 
 lightMode();
 // Initialises all doors to work as expected.

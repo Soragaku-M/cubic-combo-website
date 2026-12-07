@@ -1,4 +1,5 @@
 // Put functions here that may be useful in a variety of contexts (e.g. maths).
+"use strict";
 
 // Generates an array of the integers from 1 to `length`. If `from0` is true all entries are decreased by 1.
 function countTo(length, from0 = false) {
@@ -23,4 +24,9 @@ function sortBy(array, value) {
 // Randomises an array.
 function shuffle(array) {
     return sortBy(array, () => Math.random());
+}
+
+// Converts a number to an ordinal number.
+function ordinalNumber(num){
+    return num + "<sup>" + (((num % 10 === 1) && (num %100 !== 11)) ? "st" : ((num % 10 === 2) && (num % 100 !== 12)) ? "nd" : ((num % 10 === 3) && (num % 100 !== 13)) ? "rd" : "th") + "</sup>";
 }

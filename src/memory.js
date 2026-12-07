@@ -1,5 +1,6 @@
 // For memory-related functions.
 // No, Scrap that. It's now the 4d function thing - Soragaku-M.
+"use strict";
 var comboSlot1 = 1;
 function rotate4D() {
 	if (Math.random()<0.0078125) {
