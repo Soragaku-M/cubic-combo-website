@@ -9,7 +9,9 @@
   <body>
     <script type="text/javascript" src="src/utility.js" defer></script>
     <script type="text/javascript" src="src/visuals.js" defer></script>
+    <script type="text/javascript" src="src/rooms/calendar.js" defer></script>
     <script type="text/javascript" src="src/rooms/ship_maze.js" defer></script>
+    <script type="text/javascript" src="src/rooms/systemlink.js" defer></script>
     <script type="text/javascript" src="src/rooms/z_points.js" defer></script>
 	  <script type="text/javascript" src="src/memory.js" defer></script>
     <script type="text/javascript" src="src/initialize.js" defer></script>
@@ -39,14 +41,14 @@
       <hr>
       <h6 style="text-align: center;" class="Soragaku-BG">Random <b>stuff.</b> Nice.</h6><span id="cubicRandom18"></span>
       <button class="door" data-destination="Poem"></button><span id="cubicRandom19"></span>
-	   <div id="memory0003" style="border: 2px solid #888; font-family: Arial;"> 
+	    <div id="memory0003" style="border: 2px solid #888; font-family: Arial;"> 
         <p> You found a memory fragment! <span style="color: #888">ID#0003</span></p>
         <span class="xhwzwka">Opposition</span><br>
-		<span class="alemaninc">That would be me.</span><br>
-		<span class="xhwzwka">Why are you made of gas</span><br>
-		<span class="alemaninc">I don't know. I didn't create myself.</span>
+        <span class="alemaninc">That would be me.</span><br>
+        <span class="xhwzwka">Why are you made of gas</span><br>
+        <span class="alemaninc">I don't know. I didn't create myself.</span>
       </div>
-	  <span style="font-family: Verdana;">Just a reminder to bring extra clothing to school tommorow. - Soragaku-M</span>
+  	  <span style="font-family: Verdana;">Just a reminder to bring extra clothing to school tommorow. - Soragaku-M</span>
     </div>
     <div class="room" id="room_poem">
 	    <span id="cubicRandom20"></span>
@@ -126,9 +128,29 @@
         <footer>
           Changelog<span id="cubicRandom31"></span>
         </footer>
-        </div>
-        <span id="cubicRandom32"></span>
       </div>
-    <div class="room" id="room_calendar"></div>
+      <span id="cubicRandom32"></span>
+      <button class="door" data-destination="Calendar"></button>
+    </div>
+    <div class="room" id="room_calendar">
+      <button class="door" data-destination="Poem"></button>
+      <div style="width: calc(100vw - 24px); text-align: center;" id="calendarContainer">
+        <h3>Standard OMCCDV Calendar</h3>
+        The current date is <span id="calendarStandardDate" style="font-weight: 700;"></span>.
+        The current time is <span id="calendarStandardTime" style="font-weight: 700;"></span>.
+        <h3>Plasmanian Calendar</h3>
+        The current date is <span id="calendarPlasmanianDate" style="font-weight: 700;"></span>.
+        The current time is <span id="calendarPlasmanianTime" style="font-weight: 700;"></span>.
+        <h3>Hyperbolic Calendar</h3>
+        The current date is <span id="calendarHyperbolicDate" style="font-weight: 700;"></span>.
+        The current time is <span id="calendarHyperbolicTime" style="font-weight: 700;"></span>.
+        <h3>Gremorian Calendar</h3>
+        The current date is <span id="calendarGremorianDate" style="font-weight: 700;"></span>.
+        The current time is <span id="calendarGremorianTime" style="font-weight: 700;"></span>.
+      </div>
+    </div>
+    <div class="room" id="room_systemlink" style="font-family: 'Courier New', Courier, monospace;">
+      <div id="systemlinkContainer"></div>
+    </div>
   </body>
 </html>
