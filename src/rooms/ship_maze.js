@@ -78,7 +78,8 @@ function generateShipMaze() {
     30: "<div id=\"memory0002\" style=\"border: 2px solid #888; font-family: Arial;\"><p> You found a memory fragment! <span style=\"color: #888\">ID#0002</span></p><p class=\"alemaninc\">Can you solve this challenging fordimaional map in exactly 49 steps?</p><span id=\"cubicRandom76\"></span></div>"
   }
   const lowerText = {
-	  1: "<span id=\"cubicRandom93\"></span><p>Room 1: Music Room.</p><span id=\"cubicRandom94\"></span>Click on the notes to play!<span id=\"cubicRandom95\"></span><button style=\"background-color: red;\" onClick=\"playNote(60)\">C</button><span id=\"cubicRandom96\"></span><button style=\"background-color: green;\" onClick=\"playNote(65)\">F</button><span id=\"cubicRandom97\"></span><button style=\"background-color: blue;\" onClick=\"playNote(67)\">G</button><span id=\"cubicRandom98\"></span><button style=\"background-color: #ff8080;\" onClick=\"playNote(72)\">C</button><span id=\"cubicRandom99\"></span>"
+	  1: "<span id=\"cubicRandom93\"></span><p>Room 1: Music Room.</p><span id=\"cubicRandom94\"></span>Click on the notes to play!<span id=\"cubicRandom95\"></span><button style=\"background-color: red;\" onClick=\"playNote(60)\">C</button><span id=\"cubicRandom96\"></span><button style=\"background-color: green;\" onClick=\"playNote(65)\">F</button><span id=\"cubicRandom97\"></span><button style=\"background-color: blue;\" onClick=\"playNote(67)\">G</button><span id=\"cubicRandom98\"></span><button style=\"background-color: #ff8080;\" onClick=\"playNote(72)\">C</button><span id=\"cubicRandom99\"></span>",
+	  2: "<span id=\"cubicRandom109\"><p>Welcome to the story room! Here's a story:</p><div id=\"storyStuff\" style=\"font-family: Arial;\"></div>"
   }
   for (let roomNum = 1; roomNum < 31; roomNum++) {
     let room = document.createElement("div");
