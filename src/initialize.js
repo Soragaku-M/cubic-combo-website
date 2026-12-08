@@ -4,6 +4,8 @@
 // We want this to be first so that functions that depend on it actually run
 const baseStorage = new PersistentData(); // Do not use this
 const storage = new PersistentData(); // Use this for all your storage needs
+storage.load(localStorage.getItem("CubicComboWebsite"));
+setInterval(storage.save, 5000);
 
 // Initialises all doors to work as expected.
 for (let door of Array.from(document.getElementsByClassName("door"))) {

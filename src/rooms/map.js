@@ -62,6 +62,13 @@ const mapLocations = {
         branches: {
             entrance: []
         }
+    },
+    7: {
+        name: "IEEE 754",
+        coords: [200, -100],
+        branches: {
+            poem: []
+        }
     }
 }
 
