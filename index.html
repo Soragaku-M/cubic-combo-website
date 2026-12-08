@@ -7,8 +7,7 @@
 		<link rel="stylesheet" type="text/css" href="interface.css" />
   </head>
   <body>
-    <img id="cubicLogo" style="height: 50px; display: block;" src="img\LogoLight.png">
-    <!-- Keep utility first always (utility is pure )-->
+    <span id="cubicLogo" onclick='document.getElementById("room_entrance").style="display: inline-block";' style="display: block;"><img style="height: 50px;" src="img\LogoLight.png" ></span>  
     <script type="text/javascript" src="src/utility.js" defer></script>
     <!-- Then other non-room scripts except initialize (which may refer to utility) -->
 	  <script type="text/javascript" src="src/memory.js" defer></script>
@@ -164,6 +163,7 @@
       </div>
     </div>
     <div class="room" id="room_ieee_754">
+<<<<<<< HEAD
       <span id="cubicRandom93"></span>
       <button class="door" data-destination="Poem"></button>
       <span id="cubicRandom94"></span>
@@ -173,9 +173,20 @@
       <button type="button" onclick="calculate();">Calculate!</button><span id="cubicRandom96"></span>
       <br>
       <p class="xhwzwka"><strong id="ieee754_result"></strong></p>
+=======
+	<span id="cubicRandom100"></span>
+      <button class="door" data-destination="Poem"></button>
+	  <span id="cubicRandom101"></span>
+		<h2 style="text-align: center;" class="xhwzwka">IEEE 754 Calculator</h6><span id="cubicRandom106"></span>
+	    <label for="ieee754" class="xhwzwka">Enter a number here:<span id="cubicRandom102"></span></p>
+		<input id="ieee754">
+        <button type="button" onclick="calculate();">Calculate!</button><span id="cubicRandom103"></span>
+		<br><span id="cubicRandom104"></span>
+		<p class="xhwzwka"><strong id="ieee754_result"></strong></p><span id="cubicRandom105"></span>
+>>>>>>> ed6503d7518de3866f5afab13e5bd8a144fe073b
     </div>
-    <div class="room" id="room_systemlink" style="font-family: 'Courier New', Courier, monospace;">
-      <div id="systemlinkContainer"></div>
+    <div class="room" id="room_systemlink" style="font-family: 'Courier New', Courier, monospace;"><span id="cubicRandom107"></span>
+      <div id="systemlinkContainer"></div><span id="cubicRandom108"></span>
     </div>
     <div class="room" id="room_map" style="font-family: 'Courier New', Courier, monospace;">
       <button class="door" data-destination="Entrance"></button>
