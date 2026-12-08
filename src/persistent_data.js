@@ -11,6 +11,9 @@ class PersistentData {
     }
     // Loads another storage object into this object.
     load(save) {
+        if (save === null || save === undefined) {
+            return;
+        }
         if (save.substring(0, 11) === "CUBICCOMBO_" && save.substring(save.length - 4) === "_END") {
             let parsedSave = JSON.parse(atob(save.substring(11, save.length - 4)));
             for (let key in parsedSave) {

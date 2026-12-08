@@ -59,4 +59,3 @@ function storyMakerHTML() {
 		document.getElementById("storyStuff").appendChild(part);
 	}
 }
-rotate4D();

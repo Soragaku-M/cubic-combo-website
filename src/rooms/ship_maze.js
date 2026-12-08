@@ -9,16 +9,27 @@ into groups of two, and then again into groups of 3.
 "use strict";
 
 function generateShipMaze() {
-    let connections = Object.fromEntries(countTo(30).map(x => [x, []]));
-    let sorter = x => (x === 1) ? 0 : (x === 30) ? 1 : Math.random(); // Exactly the same as normal shuffle but now room 1 and 30 will now never directly connect.
-    let tripletOrdering = sortBy(countTo(30), sorter);
-    for (let tripleNum = 0; tripleNum < 10; tripleNum++) {
-        let r1 = tripletOrdering[tripleNum * 3];
-        let r2 = tripletOrdering[tripleNum * 3 + 1];
-        let r3 = tripletOrdering[tripleNum * 3 + 2];
-        connections[r1].push(r2, r3);
-        connections[r2].push(r1, r3);
-        connections[r3].push(r1, r2);
+  let connections = Object.fromEntries(countTo(30).map(x => [x, []]));
+  let sorter = x => (x === 1) ? 0 : (x === 30) ? 1 : Math.random(); // Exactly the same as normal shuffle but now room 1 and 30 will now never directly connect.
+  let tripletOrdering = sortBy(countTo(30), sorter);
+  for (let tripleNum = 0; tripleNum < 10; tripleNum++) {
+    let r1 = tripletOrdering[tripleNum * 3];
+    let r2 = tripletOrdering[tripleNum * 3 + 1];
+    let r3 = tripletOrdering[tripleNum * 3 + 2];
+    connections[r1].push(r2, r3);
+    connections[r2].push(r1, r3);
+    connections[r3].push(r1, r2);
+  }
+  do {
+    var pairOrdering = sortBy(countTo(30), sorter);
+    // If this ordering would generate a duplicate connection, regenerate
+    checkDuplicateLoop: for (let pairNum = 0; pairNum < 15; pairNum++) {
+      let r1 = pairOrdering[pairNum * 2];
+      let r2 = pairOrdering[pairNum * 2 + 1];
+      if (connections[r1].includes(r2)) {
+        pairOrdering = undefined;
+        break checkDuplicateLoop;
+      }
     }
   } while (pairOrdering === undefined);
   for (let pairNum = 0; pairNum < 15; pairNum++) {
@@ -67,8 +78,8 @@ function generateShipMaze() {
     30: "<div id=\"memory0002\" style=\"border: 2px solid #888; font-family: Arial;\"><p> You found a memory fragment! <span style=\"color: #888\">ID#0002</span></p><p class=\"alemaninc\">Can you solve this challenging fordimaional map in exactly 49 steps?</p><span id=\"cubicRandom76\"></span></div>"
   }
   const lowerText = {
-	  1: "<span id=\"cubicRandom93\"></span><p>Room 1: Music Room.</p><span id=\"cubicRandom94\"></span>Click on the notes to play!<span id=\"cubicRandom95\"></span><button style=\"background-color: red;\" onClick=\"playNote(60)\">C</button><span id=\"cubicRandom96\"></span><button style=\"background-color: green;\" onClick=\"playNote(65)\">F</button><span id=\"cubicRandom97\"></span><button style=\"background-color: blue;\" onClick=\"playNote(67)\">G</button><span id=\"cubicRandom98\"></span><button style=\"background-color: #ff8080;\" onClick=\"playNote(72)\">C</button><span id=\"cubicRandom99\"></span>",
-	  2: "<span id=\"cubicRandom109\"><p>Welcome to the story room! Here's a story:</p><div id=\"storyStuff\" style=\"font-family: Arial;\"></div>"
+	1: "<span id=\"cubicRandom93\"></span><p>Room 1: Music Room.</p><span id=\"cubicRandom94\"></span>Click on the notes to play!<span id=\"cubicRandom95\"></span><button style=\"background-color: red;\" onClick=\"playNote(60)\">C</button><span id=\"cubicRandom96\"></span><button style=\"background-color: green;\" onClick=\"playNote(65)\">F</button><span id=\"cubicRandom97\"></span><button style=\"background-color: blue;\" onClick=\"playNote(67)\">G</button><span id=\"cubicRandom98\"></span><button style=\"background-color: #ff8080;\" onClick=\"playNote(72)\">C</button><span id=\"cubicRandom99\"></span>",
+	2: "<span id=\"cubicRandom109\"><p>Welcome to the story room! Here's a story:</p><div id=\"storyStuff\" style=\"font-family: Arial;\"></div>"
   }
   for (let roomNum = 1; roomNum < 31; roomNum++) {
     let room = document.createElement("div");
@@ -82,81 +93,26 @@ function generateShipMaze() {
       extra.innerHTML = extraRoomContent[roomNum];
       room.appendChild(extra);
     }
-    // If any room only has one exit, we will connect random rooms with only one exit.
-    let roomsToPairwiseConnect = countTo(30).sort((a, b) => connections[a].length - connections[b].length || a - b);
-    while (connections[roomsToPairwiseConnect[0]].length < 2) {
-        connections[roomsToPairwiseConnect[0]].push(roomsToPairwiseConnect[1]);
-        connections[roomsToPairwiseConnect[1]].push(roomsToPairwiseConnect[0]);
-        roomsToPairwiseConnect.splice(0, 2);
+    if (roomNum === 1) {
+      let exit = document.createElement("button");
+      exit.classList.add("door");
+      exit.dataset.destination = "Poem";
+      room.appendChild(exit);
     }
-    const extraRoomContent = {
-        1: "<span id=\"cubicRandom33\"></span>",
-        2: "<span id=\"cubicRandom34\"></span>",
-        3: "<span id=\"cubicRandom38\"></span><p class=\"xhwzwka\">Welcome to Room 03! Are you looking for the memory?</p><span id=\"cubicRandom39\"></span>",
-        4: "<span id=\"cubicRandom35\"></span>",
-        5: "<span id=\"cubicRandom36\"></span>",
-        6: "<span id=\"cubicRandom37\"></span>",
-        7: "<span id=\"cubicRandom40\"></span><p style=\"color: #8000ff;\">ausbergines</span><span id=\"cubicRandom41\"></span>",
-        8: "<span id=\"cubicRandom42\"></span><p class=\"Soragaku\">Who put ausbergines in room 7</span><span id=\"cubicRandom43\">",
-        9: "<span id=\"cubicRandom44\"><p class=\"alemaninc\">9! The sacred number!</p><span id=\"cubicRandom45\"><a class=\"alemaninc\" href=\"https://www.youtube.com/watch?v=hssJDvBDqlY\" target=\"_blank\">How about a romantic escape flight?</a><span id=\"cubicRandom46\">",
-        10: "<span id=\"cubicRandom47\"></span>",
-        11: "<span id=\"cubicRandom48\"></span>",
-        12: "<span id=\"cubicRandom49\"></span>",
-        13: "<span id=\"cubicRandom61\"></span><p style=\"color: #ffcc99;\">If you read this I hope you have a good day.</p><span id=\"cubicRandom62\"></span>",
-        14: "<span id=\"cubicRandom50\"></span",
-        15: "<span id=\"cubicRandom51\"></span>",
-        16: "<span id=\"cubicRandom52\"></span>",
-        17: "<span id=\"cubicRandom63\"></span><p class=\"alemaninc\">Please play my OMCCDV touhou game :(</p><span id=\"cubicRandom64\"></span>",
-        18: "<span id=\"cubicRandom53\"></span>",
-        19: "<span id=\"cubicRandom65\"></span><p class=\"Soragaku\">Iiiii neeeeed tooooo gooooo nooooow byeeeee</p><span id=\"cubicRandom66\"></span><p class=\"Soragaku link\" onClick=\"enterRoom('poem')\">Dooooo youuuuu want tooooo cooooome wiiiiith meeeee</p><span id=\"cubicRandom67\"></span>",
-        20: "<span id=\"cubicRandom54\"></span>",
-        21: "<span id=\"cubicRandom68\"></span><p style=\"color: #ff8000;\">Hello my little friend</p><span id=\"cubicRandom69\"></span><p style=\"color: #00ff80;\">What are you saying A500</p><span id=\"cubicRandom70\"></span><p style=\"color: #ff8000;\">I heard there is a secret in Room 30</p><span id=\"cubicRandom71\"></span>",
-        22: "<span id=\"cubicRandom55\"></span>",
-        23: "<span id=\"cubicRandom56\"></span>",
-        24: "<span id=\"cubicRandom57\"></span>",
-        25: "<span id=\"cubicRandom58\"></span>",
-        26: "<span id=\"cubicRandom72\"></span><p style=\"color: rgba(0, 0, 0, 0);\">boooOOOOoooOOOooOOOOoooooOOOOOOoooooOOOOO!!</p><span id=\"cubicRandom73\"></span>",
-        27: "<span id=\"cubicRandom59\"></span>",
-        28: "<span id=\"cubicRandom60\"></span><p style=\"color:#bf9000\">The memory is not here womp womp</p><span id=\"cubicRandom77\">",
-        29: "<span id=\"cubicRandom74\"></span><p class=\"xhwzwka\">Accept the truth, you won't find out where the memory is even if you go to 5 or more people and ask.</p><span id=\"cubicRandom75\"></span>",
-        30: "<div id=\"memory0002\" style=\"border: 2px solid #888; font-family: Arial;\"><p> You found a memory fragment! <span style=\"color: #888\">ID#0002</span></p><p class=\"alemaninc\">Can you solve this challenging fordimaional map in exactly 49 steps?</p><span id=\"cubicRandom76\"></span></div>"
+    connections[roomNum].sort((a, b) => a - b);
+    for (let exitNum of connections[roomNum]) {
+      let exit = document.createElement("button");
+      exit.classList.add("door");
+      exit.dataset.intDestination = "ship_maze_" + exitNum;
+      exit.dataset.extDestination = "Room " + exitNum;
+      room.appendChild(exit);
     }
-    const lowerText = {
-        1: "<span id=\"cubicRandom93\"></span><p>Room 1: Music Room.</p><span id=\"cubicRandom94\"></span>Click on the notes to play!<span id=\"cubicRandom95\"></span><button style=\"background-color: red;\" onClick=\"playNote(60)\">C</button><span id=\"cubicRandom96\"></span><button style=\"background-color: green;\" onClick=\"playNote(65)\">F</button><span id=\"cubicRandom97\"></span><button style=\"background-color: blue;\" onClick=\"playNote(67)\">G</button><span id=\"cubicRandom98\"></span><button style=\"background-color: #ff8080;\" onClick=\"playNote(72)\">C</button><span id=\"cubicRandom99\"></span>"
+	if (lowerText[roomNum] !== undefined) {
+      let lower = document.createElement("div");
+      lower.innerHTML = lowerText[roomNum];
+      room.appendChild(lower);
     }
-    for (let roomNum = 1; roomNum < 31; roomNum++) {
-        let room = document.createElement("div");
-        room.classList.add("room");
-        room.id = "room_ship_maze_" + roomNum;
-        let welcomeText = document.createElement("p");
-        welcomeText.innerText = (roomNum === 1) ? "Welcome to the maze!" : ("You are in Room " + roomNum + ".");
-        room.appendChild(welcomeText);
-        if (extraRoomContent[roomNum] !== undefined) {
-            let extra = document.createElement("div");
-            extra.innerHTML = extraRoomContent[roomNum];
-            room.appendChild(extra);
-        }
-        if (roomNum === 1) {
-            let exit = document.createElement("button");
-            exit.classList.add("door");
-            exit.dataset.destination = "Poem";
-            room.appendChild(exit);
-        }
-        connections[roomNum].sort((a, b) => a - b);
-        for (let exitNum of connections[roomNum]) {
-            let exit = document.createElement("button");
-            exit.classList.add("door");
-            exit.dataset.intDestination = "ship_maze_" + exitNum;
-            exit.dataset.extDestination = "Room " + exitNum;
-            room.appendChild(exit);
-        }
-        if (lowerText[roomNum] !== undefined) {
-            room.appendChild(document.createElement("hr"));
-            let lower = document.createElement("div");
-            lower.innerHTML = lowerText[roomNum];
-            room.appendChild(lower);
-        }
-        document.body.appendChild(room);
-    }
+    document.body.appendChild(room);
+  }
 }
 generateShipMaze();
