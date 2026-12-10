@@ -20,6 +20,7 @@
     <script type="text/javascript" src="src/rooms/systemlink.js" defer></script>
     <script type="text/javascript" src="src/rooms/z_points.js" defer></script>
     <script type="text/javascript" src="src/rooms/ieee754.js" defer></script>
+    <script type="text/javascript" src="src/rooms/multiplicator.js" defer></script>
     <!-- Then initialize -->
     <script type="text/javascript" src="src/initialize.js" defer></script>
     <div class="room" id="room_entrance">
@@ -172,6 +173,21 @@
       <button type="button" onclick="calculateIEEE754();">Calculate!</button><span id="cubicRandom103"></span>
 		  <br><span id="cubicRandom104"></span>
 		<p class="xhwzwka"><strong id="ieee754_result"></strong></p><span id="cubicRandom105"></span>
+		<button class="door" data-destination="Multiplicator"></button>
+    </div>
+    <div class="room" id="room_multiplicator">
+      <button class="door" data-destination="IEEE 754"></button>
+		<h2 style="text-align: center;" class="xhwzwka">Multiplicator</h6>
+		<p class="xhwzwka">Multiply arbitrarily large integers :0</p>
+		<br>
+	    <label for="multiplicator_1" class="xhwzwka">Enter a number here:</p>
+		<input id="multiplicator_1">
+		<br>
+		<label for="multiplicator_2" class="xhwzwka">Enter another number here:</p>
+		<input id="multiplicator_2">
+        <button type="button" onclick="multiplicator_calculate();">Calculate!</button></span>
+		<br>
+		<p class="xhwzwka"><strong id="multiplicator_result"></strong></p></span>
     </div>
     <div class="room" id="room_systemlink" style="font-family: 'Courier New', Courier, monospace;"><span id="cubicRandom107"></span>
       <div id="systemlinkContainer"></div><span id="cubicRandom108"></span>
