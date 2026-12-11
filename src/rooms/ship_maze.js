@@ -79,7 +79,9 @@ function generateShipMaze() {
   }
   const lowerText = {
 	1: "<span id=\"cubicRandom93\"></span><p>Room 1: Music Room.</p><span id=\"cubicRandom94\"></span>Click on the notes to play!<span id=\"cubicRandom95\"></span><button style=\"background-color: red;\" onClick=\"playNote(60)\">C</button><span id=\"cubicRandom96\"></span><button style=\"background-color: green;\" onClick=\"playNote(65)\">F</button><span id=\"cubicRandom97\"></span><button style=\"background-color: blue;\" onClick=\"playNote(67)\">G</button><span id=\"cubicRandom98\"></span><button style=\"background-color: #ff8080;\" onClick=\"playNote(72)\">C</button><span id=\"cubicRandom99\"></span>",
-	2: "<span id=\"cubicRandom109\"><p>Welcome to the story room! Here's a story:</p><div id=\"storyStuff\" style=\"font-family: Arial;\"></div>"
+	2: "<span id=\"cubicRandom109\"><p>Welcome to the story room! Here's a story:</p><div id=\"storyStuff\" style=\"font-family: Arial;\"></div>",
+	3: "<p class=\"Soragaku\">Here's an ordinal markup tutorial, part 1.</p><p class=\"Soragaku\">When you start up the game, you will see a button can increase your ordinal.</p><p class=\"Soragaku\">Press that button, many times, then hit succesor button.</p><p class=\"Soragaku\">Now the tedious part is repeating all of that and getting ordinal points, factors, shifts, boosts, collapse and incrementy.</p><p class=\"Soragaku\">That's all for now. Good luck!</p>",
+	4: "<div style=\"font-family: Verdana\"><h1 class =\"Soragaku\">Acid Essay</h1><p class=\"Soragaku\">Acids are those molecules that are capable of giving a proton to other molecules.</p><p class=\"Soragaku\">It can also be about making electron bonds. An example is sulpheric acid.</p><p class=\"Soragaku\">Acid likes to bond with bases. Acids can be measured with PH level.</p><p class=\"Soragaku\">I hope you enjoyed reading this essay.</p>"
   }
   for (let roomNum = 1; roomNum < 31; roomNum++) {
     let room = document.createElement("div");

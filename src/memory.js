@@ -29,7 +29,8 @@ function rotate4D() {
 	}
 	document.getElementById("cubicRandom"+comboSlot1.toString()).innerHTML=""
 //	comboSlot1 = Math.floor(Math.random()*109)+1
-	comboSlot1 = 1; // We will not have cubic randoms until they are refactored because bug
+	//comboSlot1 = 1; We will not have cubic randoms until they are refactored because bug
+	comboSlot1 = 26; //At least put it in a good spot. - Soragaku-M
 	document.getElementById("cubicRandom"+comboSlot1.toString()).innerHTML=`<div class="Soragaku" style="color: #0ff; background-color: white; width: fit-content; font-family: Arial;">
 		<table>
 		<tr>
