@@ -11,6 +11,11 @@ function ranint(min, max) {
     return Math.floor(min + (max + 1 - min) * Math.random());
 }
 
+// Returns a random element from an array.
+function arrayRandom(array) {
+    return array[ranint(0, array.length - 1)];
+}
+
 // Removes a random element from an array and returns that element.
 function popRandom(array) {
     return array.splice(ranint(0, array.length - 1), 1)[0];

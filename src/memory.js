@@ -9,7 +9,7 @@ const storyParts = ["<p style=\"color: #0ff;\">Soragaku-M: Hello</p>",
 					"<p style=\"color: #00f;\">alemaninc: In that case, I'll delete it.</p>",
 					"<p style=\"color: #f00;\">xhwzwka: Nah, I don't care about the clutter crisis</p>"];
 var shuffledStoryParts = [];
-var comboSlot1 = 1;
+var currentCubicRandom = undefined;
 function rotate4D() {
 	shuffledStoryParts = shuffle(storyParts);
 	if (Math.random()<0.0078125) {
@@ -27,11 +27,11 @@ function rotate4D() {
 	} else {
 		document.getElementById("memory0004").hidden = true;
 	}
-	document.getElementById("cubicRandom"+comboSlot1.toString()).innerHTML=""
-//	comboSlot1 = Math.floor(Math.random()*109)+1
-	//comboSlot1 = 1; We will not have cubic randoms until they are refactored because bug
-	comboSlot1 = 26; //At least put it in a good spot. - Soragaku-M
-	document.getElementById("cubicRandom"+comboSlot1.toString()).innerHTML=`<div class="Soragaku" style="color: #0ff; background-color: white; width: fit-content; font-family: Arial;">
+	if (currentCubicRandom !== undefined) {
+		currentCubicRandom.innerHTML = "";
+	}
+	currentCubicRandom = arrayRandom(Array.from(document.getElementsByClassName("cubicRandom")));
+	currentCubicRandom.innerHTML=`<div class="Soragaku" style="color: #0ff; background-color: white; width: fit-content; font-family: Arial;">
 		<table>
 		<tr>
 		<th>GET UP!</th>
