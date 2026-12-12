@@ -33,7 +33,7 @@ var currentRoom;
  */
 function enterRoom(id) {
 	if (currentRoom !== undefined) {
-        if (mapLocations[mapRoomToId[currentRoom]].onUnload !== undefined) {
+        if (mapLocations[mapRoomToId[currentRoom]]?.onUnload !== undefined) {
             mapLocations[mapRoomToId[currentRoom]].onUnload();
         }
 		document.getElementById("room_" + currentRoom).style.display = "none";
