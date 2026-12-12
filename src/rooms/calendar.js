@@ -4,9 +4,18 @@ It also allows access to the Systemlink at certain times.
 */
 "use strict";
 
+hyperbolicTime()
+/**
+ * Returns the hyperbolic time at this point in time.
+ * @returns {number}
+ */
 function hyperbolicTime() {
     return Math.floor(10 ** (4.5 - Math.cos(Date.now() / 44031) / 2));
 }
+/**
+ * Determines whether Systemlink can be accessed from the Calendar at this point in time.
+ * @returns {boolean}
+ */
 function calendarSystemlinkActive() {
     return hyperbolicTime() === 10000 || hyperbolicTime() === 99999;
 }

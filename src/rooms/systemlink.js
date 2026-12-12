@@ -6,6 +6,12 @@ will use foldables and only calculate what the user actually opens.
 "use strict";
 const systemlinkModel = {} // Maps each systemlink entry to its contents
 // Objects expand into further foldables, non-objects just directly list their contents.
+/**
+ * Generates the contents of an entry of Systemlink.
+ * @param {string} name The full name path of this entry.
+ * @param {*} contents The data to be represented by this entry.
+ * @returns {HTMLElement}
+ */
 function createSystemlink(name, contents) {
     systemlinkModel[name] = contents;
     if (typeof contents === "object" && contents !== null) {
@@ -32,6 +38,10 @@ function createSystemlink(name, contents) {
         return link;
     }
 }
+/**
+ * Expands or contracts an entry of Systemlink.
+ * @param {string} name The full name path of this entry.
+ */
 function expandSystemlink(name) {
     if (document.getElementById("systemlinkEntry_" + name).dataset.open === "true") {
         document.getElementById("systemlinkEntry_" + name).children[0].innerText = "► " + name.split(".").reverse()[0];

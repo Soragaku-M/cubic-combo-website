@@ -8,14 +8,15 @@
   </head>
   <body>
     <img id="cubicLogo" style="height: 50px; display: block;" onClick="enterRoom('entrance');" src="img\LogoLight.png">
+    <!-- This must come first since any file can rely on it -->
     <script type="text/javascript" src="src/utility.js" defer></script>
     <!-- Then other non-room scripts except initialize (which may refer to utility) -->
 	  <script type="text/javascript" src="src/memory.js" defer></script>
     <script type="text/javascript" src="src/persistent_data.js" defer></script>
+	  <script type="text/javascript" src="src/room_logic.js" defer></script>
     <script type="text/javascript" src="src/visuals.js" defer></script>
     <!-- Then room scripts (which may refer to any of the previous, but not to each other )-->
     <script type="text/javascript" src="src/rooms/calendar.js" defer></script>
-    <script type="text/javascript" src="src/rooms/map.js" defer></script>
     <script type="text/javascript" src="src/rooms/ship_maze.js" defer></script>
     <script type="text/javascript" src="src/rooms/systemlink.js" defer></script>
     <script type="text/javascript" src="src/rooms/z_points.js" defer></script>
@@ -57,8 +58,8 @@
         <span class="alemaninc">I don't know. I didn't create myself.</span>
       </div>
   	  <span style="font-family: Verdana;">Just a reminder to bring extra clothing to school tommorow. - Soragaku-M</span>
-<!--      <p class="alemaninc">How about a map of the Newer OMCCDV World?</p>
-      <button class="door" data-ext-destination="Map Room" data-int-destination="map"></button> -->
+      <p class="alemaninc">How about a map of the Newer OMCCDV World?</p>
+      <button class="door" data-ext-destination="Map Room" data-int-destination="map"></button>
     </div>
     <div class="room" id="room_poem">
 	    <span class="cubicRandom"></span>
@@ -194,7 +195,7 @@
     </div>
     <div class="room" id="room_map" style="font-family: 'Courier New', Courier, monospace;">
       <button class="door" data-destination="Entrance"></button>
-      <div style="height: 600px; width: 800px; overflow: auto;">
+      <div style="height: auto; width: auto; overflow: auto;">
         <canvas id="mapCanvas"></canvas>
       </div>
     </div>

@@ -8,6 +8,9 @@ into groups of two, and then again into groups of 3.
 */
 "use strict";
 
+/**
+ * Generates the rooms of the Shipping Maze.
+ */
 function generateShipMaze() {
   let connections = Object.fromEntries(countTo(30).map(x => [x, []]));
   let sorter = x => (x === 1) ? 0 : (x === 30) ? 1 : Math.random(); // Exactly the same as normal shuffle but now room 1 and 30 will now never directly connect.

@@ -46,19 +46,3 @@ function darkMode() {
 	}
 	document.getElementById("cubicLogo").src = "img/LogoDark.png"
 }
-var currentRoom;
-// Hides the current room, and opens another one.
-function enterRoom(id) {
-	console.log(id);
-	if (currentRoom !== undefined) {
-		document.getElementById("room_" + currentRoom).style.display = "none";
-	}
-	currentRoom = id;
-	document.getElementById("room_" + id).style.display = "inline-block";
-	// If this room is part of the mapa, add it to the list of seen rooms.
-	let mapId = mapRoomToId[id];
-	if (mapId !== undefined) {
-		console.log(mapId);
-		storage.mapRoomsSeen[Math.floor(mapId / 32)] ^= 2 ** (mapId % 32);
-	}
-}
