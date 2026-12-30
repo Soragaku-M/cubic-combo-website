@@ -17,11 +17,13 @@ setTimeout(bodymizeB, 1000+59000*Math.random());
 const editColors = {
 	light: {
 		Soragaku: "#0ff",
+		"Soragaku-faded": "#7fffff",
 		alemaninc: "#00f",
 		xhwzwka: "#f00"
 	},
 	dark: {
 		Soragaku: "#0f0",
+		"Soragaku-faded": "#007f00",
 		alemaninc: "#f0f",
 		xhwzwka: "#f90"
 	}
