@@ -16,3 +16,6 @@
     text-decoration: underline;
     cursor: pointer;
 }
+div, button {
+    vertical-align: top;
+}

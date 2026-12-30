@@ -125,6 +125,13 @@ const mapLocations = {
         branches: {
             calendar: []
         }
+    },
+	10: {
+        name: "Holiday Spirit",
+        coords: new Vector(224, 221),
+        branches: {
+            calendar: []
+        }
     }
 }
 
@@ -260,4 +267,11 @@ function renderMap() {
             mapCanvas.drawText("...", room.coords.add(new Vector(10, 0)), new Color(102, 25, 0), 14, "left");
         }
     }
+}
+function createRoomLoop(roomId, func) {
+    return setInterval(function() {
+        if (currentRoom === roomId) {
+            func();
+        }
+    })
 }

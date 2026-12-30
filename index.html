@@ -8,7 +8,12 @@
   </head>
   <body>
     <img id="cubicLogo" style="height: 50px; display: block;" onClick="enterRoom('entrance');" src="img\LogoLight.png">
-    <!-- This must come first since any file can rely on it -->
+    <!-- Node modules first -->
+    <script type="text/javascript" src="src/pseudo_node/lxn_color.js" defer></script>
+    <script type="text/javascript" src="src/pseudo_node/lxn_matrix.js" defer></script>
+    <script type="text/javascript" src="src/pseudo_node/lxn_vector.js" defer></script>
+    <script type="text/javascript" src="src/pseudo_node/ord_canvas.js" defer></script>
+    <!-- This must come next since any subsequent file can rely on it -->
     <script type="text/javascript" src="src/utility.js" defer></script>
     <!-- Then other non-room scripts except initialize (which may refer to utility) -->
 	  <script type="text/javascript" src="src/memory.js" defer></script>
@@ -17,6 +22,8 @@
     <script type="text/javascript" src="src/visuals.js" defer></script>
     <!-- Then room scripts (which may refer to any of the previous, but not to each other )-->
     <script type="text/javascript" src="src/rooms/calendar.js" defer></script>
+    <script type="text/javascript" src="src/rooms/holiday_spirit.js" defer></script>
+    <script type="text/javascript" src="src/rooms/linear_solver.js" defer></script>
     <script type="text/javascript" src="src/rooms/ship_maze.js" defer></script>
     <script type="text/javascript" src="src/rooms/systemlink.js" defer></script>
     <script type="text/javascript" src="src/rooms/z_points.js" defer></script>
@@ -163,7 +170,8 @@
         The current date is <span id="calendarGremorianDate" style="font-weight: 700;"></span>.<span class="cubicRandom"></span>
         The current time is <span id="calendarGremorianTime" style="font-weight: 700;"></span>.<span class="cubicRandom"></span>
       </div><span class="cubicRandom"></span>
-	  <button class="Soragaku-BG door" data-destination="ordinal_timer_room">Click here to go to Ordinal Timer Room</button><span class="cubicRandom"></span>
+	    <button class="Soragaku-BG door" data-destination="Ordinal Timer Room"></button><span class="cubicRandom"></span>
+      <button class="door" data-destination="Holiday Spirit"></button>
     </div>
     <div class="room" id="room_ieee_754">
   	  <span class="cubicRandom"></span>
@@ -174,30 +182,31 @@
 	  	<input id="ieee754">
       <button type="button" onclick="calculateIEEE754();">Calculate!</button><span class="cubicRandom"></span>
 		  <br><span class="cubicRandom"></span>
-		<p class="xhwzwka"><strong id="ieee754_result"></strong></p><span class="cubicRandom"></span>
-		<button class="door" data-destination="Multiplicator"></button>
+  		<p class="xhwzwka"><strong id="ieee754_result"></strong></p><span class="cubicRandom"></span>
+		  <button class="door" data-destination="Multiplicator"></button>
+      <button class="door" data-destination="Linear Solver"></button>
     </div>
     <div class="room" id="room_multiplicator">
       <button class="door" data-destination="IEEE 754"></button>
-		<h2 style="text-align: center;" class="xhwzwka">Multiplicator</h6>
-		<p class="xhwzwka">Multiply arbitrarily large integers :0</p>
-		<br>
+  		<h2 style="text-align: center;" class="xhwzwka">Multiplicator</h6>
+	  	<p class="xhwzwka">Multiply arbitrarily large integers :0</p>
+		  <br>
 	    <label for="multiplicator_1" class="xhwzwka">Enter a number here:</p>
-		<input id="multiplicator_1">
-		<br>
-		<label for="multiplicator_2" class="xhwzwka">Enter another number here:</p>
-		<input id="multiplicator_2">
-        <button type="button" onclick="multiplicator_calculate();">Calculate!</button><span class="cubicRandom"></span>
-		<br>
-		<p class="xhwzwka"><strong id="multiplicator_result"></strong></p><span class="cubicRandom"></span>
+		  <input id="multiplicator_1">
+		  <br>
+		  <label for="multiplicator_2" class="xhwzwka">Enter another number here:</p>
+		  <input id="multiplicator_2">
+      <button type="button" onclick="multiplicator_calculate();">Calculate!</button><span class="cubicRandom"></span>
+		  <br>
+		  <p class="xhwzwka"><strong id="multiplicator_result"></strong></p><span class="cubicRandom"></span>
     </div>
-	<div class="room Soragaku-faded-BG" id="room_ordinal_timer_room"><span class="cubicRandom"></span>
-	<button class="Soragaku-BG door" data-destination="calendar">Click here to go to Ordinal Timer Room</button><span class="cubicRandom"></span>
+    <div class="room Soragaku-faded-BG" id="room_ordinal_timer_room"><span class="cubicRandom"></span>
+      <button class="Soragaku-BG door" data-destination="Calendar">Click here to go to Ordinal Timer Room</button><span class="cubicRandom"></span>
       <p>Welcome to the Ordinal Timer Room!</p><span class="cubicRandom"></span>
-	  <p>One day timer from 0 to ω:</p><span class="cubicRandom"></span>
-	  <h1 style="font-family: sans-serif;"><span id="oneDay_zero_omega"></span></h1><span class="cubicRandom"></span>
-	  <p>One year timer from 0 to ω:</p><span class="cubicRandom"></span>
-	  <h1 style="font-family: sans-serif;"><span id="oneYear_zero_omega"></span></h1><span class="cubicRandom"></span>
+      <p>One day timer from 0 to ω:</p><span class="cubicRandom"></span>
+      <h1 style="font-family: sans-serif;"><span id="oneDay_zero_omega"></span></h1><span class="cubicRandom"></span>
+      <p>One year timer from 0 to ω:</p><span class="cubicRandom"></span>
+      <h1 style="font-family: sans-serif;"><span id="oneYear_zero_omega"></span></h1><span class="cubicRandom"></span>
     </div>
     <div class="room" id="room_systemlink" style="font-family: 'Courier New', Courier, monospace;"><span class="cubicRandom"></span>
       <div id="systemlinkContainer"></div><span class="cubicRandom"></span>
@@ -207,6 +216,18 @@
       <div style="height: auto; width: auto; overflow: auto;">
         <canvas id="mapCanvas"></canvas>
       </div>
+    </div>
+    <div class="room" id="room_holiday_spirit">
+      <div id="holidaySpiritDisplay" style="width: calc(100vw - 20px); text-align: center;" class="alemaninc"></div>
+      <button class="door" data-destination="Calendar"></button>
+    </div>
+    <div class="room" id="room_linear_solver">
+      <button class="door" data-destination="IEEE 754"></button>
+      <table id="linearSolverVariableGrid"></table>
+      <button id="linearSolverDecreaseSize">-</button>
+      <button id="linearSolverCalculate">Calculate!</button>
+      <button id="linearSolverIncreaseSize">+</button>
+      <div id="linearSolverOutput"></div>
     </div>
 	  <audio src="audio\C.mp3" id="noteC4"></audio>
 	  <audio src="audio\F.mp3" id="noteF4"></audio>

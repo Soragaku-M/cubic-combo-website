@@ -16,16 +16,16 @@ setTimeout(bodymizeB, 1000+59000*Math.random());
 
 const editColors = {
 	light: {
-		Soragaku: "#0ff",
-		"Soragaku-faded": "#7fffff",
-		alemaninc: "#00f",
-		xhwzwka: "#f00"
+		Soragaku: new Color(0, 255, 255),
+		"Soragaku-faded": new Color(127, 255, 255),
+		alemaninc: new Color(0, 0, 255),
+		xhwzwka: new Color(255, 0, 0),
 	},
 	dark: {
-		Soragaku: "#0f0",
-		"Soragaku-faded": "#007f00",
-		alemaninc: "#f0f",
-		xhwzwka: "#f90"
+		Soragaku: new Color(0, 255, 0),
+		"Soragaku-faded": new Color(0, 127, 0),
+		alemaninc: new Color(255, 0, 255),
+		xhwzwka: new Color(255, 153, 0)
 	}
 }
 function lightMode() {
@@ -34,7 +34,10 @@ function lightMode() {
 	document.body.style.color="#000";
 	for (let user in editColors.light) {
 		Array.from(document.getElementsByClassName(user)).forEach(x => x.style.color = editColors.light[user]);
-		Array.from(document.getElementsByClassName(user + "-BG")).forEach(x => x.style["background-color"] = editColors.light[user]);
+		Array.from(document.getElementsByClassName(user + "-BG")).forEach(function(x) {
+			x.style["background-color"] = editColors.light[user];
+			x.style["color"] = editColors.light[user].blackOrWhiteContrast;
+		});
 	}
 	document.getElementById("cubicLogo").src = "img/LogoLight.png"
 }
@@ -44,7 +47,10 @@ function darkMode() {
 	document.body.style.color="#fff";
 	for (let user in editColors.dark) {
 		Array.from(document.getElementsByClassName(user)).forEach(x => x.style.color = editColors.dark[user]);
-		Array.from(document.getElementsByClassName(user + "-BG")).forEach(x => x.style["background-color"] = editColors.dark[user]);
+		Array.from(document.getElementsByClassName(user + "-BG")).forEach(function(x) {
+			x.style["background-color"] = editColors.dark[user];
+			x.style["color"] = editColors.dark[user].blackOrWhiteContrast;
+		});
 	}
 	document.getElementById("cubicLogo").src = "img/LogoDark.png"
 }
