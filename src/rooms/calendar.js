@@ -3,6 +3,12 @@ The calendar displays the date and time in various systems.
 It also allows access to the Systemlink at certain times.
 */
 "use strict";
+function getDayProgress() {
+  const now = new Date();
+  const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return (now-startOfDay)/86400000;
+}
+
 function getYearProgress(date = new Date()) {
   const currentYear = date.getFullYear();
   
@@ -73,9 +79,9 @@ setInterval(function() {
 	/* The ordinal timers go here */
 	if (currentRoom === "ordinal_timer_room") {
 		/* This is the timer that goes from 0 to omega in 1 day. */
-		document.getElementById("oneDay_zero_omega").innerText = Math.floor(1/(1-((Date.now() % 86400000)/86400000))**5);
+		document.getElementById("oneDay_zero_omega").innerText = Math.floor((1/(1-(getDayProgress())))**5);
 		
-		document.getElementById("oneYear_zero_omega").innerText = Math.floor(1/(1-((getYearProgress()))**5));
+		document.getElementById("oneYear_zero_omega").innerText = Math.floor((1/(1-(getYearProgress())))**5);
 		
 		
 	}
