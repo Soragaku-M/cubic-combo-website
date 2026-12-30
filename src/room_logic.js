@@ -118,6 +118,13 @@ const mapLocations = {
         branches: {
             ieee_754: []
         }
+    },
+	9: {
+        name: "Ordinal Timer Room",
+        coords: new Vector(315, 157),
+        branches: {
+            calendar: []
+        }
     }
 }
 

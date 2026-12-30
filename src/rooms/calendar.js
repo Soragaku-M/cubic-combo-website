@@ -3,7 +3,20 @@ The calendar displays the date and time in various systems.
 It also allows access to the Systemlink at certain times.
 */
 "use strict";
-
+function getYearProgress(date = new Date()) {
+  const currentYear = date.getFullYear();
+  
+  // Start of the current year (Jan 1, 00:00:00)
+  const startOfYear = new Date(currentYear, 0, 1);
+  
+  // Start of the next year (Jan 1 of next year, 00:00:00)
+  const startOfNextYear = new Date(currentYear + 1, 0, 1);
+  
+  const elapsed = date - startOfYear;
+  const total = startOfNextYear - startOfYear;
+  
+  return (elapsed / total);
+}
 hyperbolicTime()
 /**
  * Returns the hyperbolic time at this point in time.
@@ -46,6 +59,7 @@ setInterval(function() {
         function twoDigits(num) {
             return String(num).padStart(2, "0");
         }
+		
         document.getElementById("calendarGremorianDate").innerText = gremorianDate.getUTCFullYear() + "-" + twoDigits(gremorianDate.getUTCMonth() + 1) + "-" + twoDigits(gremorianDate.getUTCDate());
         document.getElementById("calendarGremorianTime").innerText = twoDigits(gremorianDate.getUTCHours()) + ":" + twoDigits(gremorianDate.getUTCMinutes() ) + ":" + twoDigits(gremorianDate.getUTCSeconds());
         if (calendarSystemlinkActive()) {
@@ -56,6 +70,15 @@ setInterval(function() {
             document.getElementById("calendarContainer").style.cursor = "inherit";
         }
     }
+	/* The ordinal timers go here */
+	if (currentRoom === "ordinal_timer_room") {
+		/* This is the timer that goes from 0 to omega in 1 day. */
+		document.getElementById("oneDay_zero_omega").innerText = Math.floor(1/(1-((Date.now() % 86400000)/86400000))**5);
+		
+		document.getElementById("oneYear_zero_omega").innerText = Math.floor(1/(1-((getYearProgress()))**5));
+		
+		
+	}
 }, 50);
 document.getElementById("calendarContainer").addEventListener("click", function() {
     if (calendarSystemlinkActive()) {
