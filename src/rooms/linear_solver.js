@@ -39,6 +39,8 @@ This solves systems of arbitrarily many equations in the same number of variable
                 td1.style.textAlign = "right";
                 let td1Input = document.createElement("input");
                 td1Input.id = "linearSolverInput_" + row + "_" + varNum;
+                td1Input.style.width = "60px";
+                td1Input.style.textAlign = "right";
                 td1Input.type = "number";
                 td1Input.step = 1;
                 td1Input.value = cachedCoefficients[row][varNum];
@@ -52,6 +54,8 @@ This solves systems of arbitrarily many equations in the same number of variable
             td.style.textAlign = "right";
             let tdInput = document.createElement("input");
             tdInput.id = "linearSolverInput_" + row + "_EQ";
+            tdInput.style.width = "60px";
+            tdInput.style.textAlign = "right";
             tdInput.type = "number";
             tdInput.step = 1;
             tdInput.value = cachedSums[row];
@@ -132,7 +136,7 @@ This solves systems of arbitrarily many equations in the same number of variable
         }
         let factors = Array.from(new Set(primeFactors(denominator)));
         for (let factor of factors) {
-            if (primeFactors(Math.abs(numerator)).includes(factor) && primeFactors(denominator).includes(factor)) {
+            while (primeFactors(Math.abs(numerator)).includes(factor) && primeFactors(denominator).includes(factor)) {
                 numerator /= Number(factor);
                 denominator /= Number(factor);
             }

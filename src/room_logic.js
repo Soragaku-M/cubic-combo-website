@@ -132,6 +132,13 @@ const mapLocations = {
         branches: {
             calendar: []
         }
+    },
+	11: {
+        name: "Linear Solver",
+        coords: new Vector(261, -63),
+        branches: {
+            ieee_754: []
+        }
     }
 }
 
