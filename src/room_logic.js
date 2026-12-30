@@ -133,7 +133,6 @@ const mapRoomToId = Object.fromEntries(Object.entries(mapLocations).map(room => 
  * @returns {boolean}
  */
 function mapRoomSeen(id) {
-    console.log([id, storage.mapRoomsSeen[Math.floor(id / 32)], (2 ** (id % 32))])
     return (storage.mapRoomsSeen[Math.floor(id / 32)] & (2 ** (id % 32))) !== 0;
 }
 
@@ -246,7 +245,6 @@ function renderMap() {
                     // Assume that there is no enlargement/stretching in a valid map canvas.
                     checkVector = mapCanvas.transform(checkVector);
                     if (!Array.from(mapCanvas.ctx.getImageData(checkVector.x, checkVector.y, maxWidth, 12).data).some((x, i) => x !== 0 && i % 4 === 3)) {
-                        console.log([room.name, maxWidth, ...orientation, checkVector]);
                         mapCanvas.drawText(room.name, room.coords.add(orientation[0]), new Color(102, 51, 0), 14, orientation[1], undefined, maxWidth);
                         continue nameLoop;
                     }
