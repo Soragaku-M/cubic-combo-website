@@ -6,16 +6,23 @@ const baseStorage = new PersistentData(); // Do not use this
 const storage = new PersistentData(); // Use this for all your storage needs
 storage.load(localStorage.getItem("CubicComboWebsite"));
 setInterval(() => storage.save(), 500);
+var hasInitialized = false;
 
-// Initialises all doors to work as expected.
-for (let door of Array.from(document.getElementsByClassName("door"))) {
-	door.innerText = "Go to " + (door.dataset.extDestination ?? door.dataset.destination);
-	door.addEventListener("click", () => enterRoom(door.dataset.intDestination ?? door.dataset.destination.toLowerCase().replaceAll(" ", "_")));
-}
+(async function() {
+	// Renders missing HTML.
+	await Incremental.render();
 
-// Visual stuff
-lightMode();
-rotate4D();
+	// Initialises all doors to work as expected.
+	for (let door of Array.from(document.getElementsByClassName("door"))) {
+		door.innerText = "Go to " + (door.dataset.extDestination ?? door.dataset.destination);
+		door.addEventListener("click", () => enterRoom(door.dataset.intDestination ?? door.dataset.destination.toLowerCase().replaceAll(" ", "_")));
+	}
 
-// Render the entrance only after all scripts have finished.
-enterRoom("entrance");
+	// Visual stuff
+	lightMode();
+	rotate4D();
+
+	// Render the entrance only after all scripts have finished.
+	hasInitialized = true;
+	enterRoom("entrance");
+})()

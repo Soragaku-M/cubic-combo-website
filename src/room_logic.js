@@ -139,6 +139,13 @@ const mapLocations = {
         branches: {
             ieee_754: []
         }
+    },
+    12: {
+        name: "Incremental",
+        coords: new Vector(-78, 52),
+        branches: {
+            entrance: []
+        }
     }
 }
 
@@ -172,7 +179,7 @@ function drawMapConnection(vctRoot, vctBranch, properties) {
         drawMapConnection(vctRoot, vctBranch2, newProperties);
         newProperties = removeFromArray(newProperties, "oneWay")
         drawMapConnection(vctRoot2, vctBranch, newProperties);
-        mapCanvas.drawText("?", vctMidpoint, new Color(102, 51, 0, 170), 14, "center");
+        mapCanvas.drawText("?", vctMidpoint, new Color(102, 51, 0, 2/3), 14, "center");
         return;
     }
     if (properties.includes("indirect")) {

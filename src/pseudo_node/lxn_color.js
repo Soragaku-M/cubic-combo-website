@@ -4,9 +4,9 @@ class Color {
      * @param {number} r The redness of the colour, from 0 to 255.
      * @param {number} g The greenness of the colour, from 0 to 255.
      * @param {number} b The blueness of the colour, from 0 to 255.
-     * @param {number} [a] The opacity of the colour, from 0 to 255. Default is 255.
+     * @param {number} [a] The opacity of the colour, from 0 to 1. Default is 1.
      */
-    constructor(r, g, b, a = 255) {
+    constructor(r, g, b, a = 1) {
         this.r = r;
         this.g = g;
         this.b = b;
@@ -22,13 +22,13 @@ class Color {
             let r = parseInt(string.substring(1, 2), 16) * 17;
             let g = parseInt(string.substring(2, 3), 16) * 17;
             let b = parseInt(string.substring(3, 4), 16) * 17;
-            let a = string.length === 5 ? parseInt(string.substring(4, 5), 16) * 17 : 255;
+            let a = string.length === 5 ? parseInt(string.substring(4, 5), 16) / 15 : 1;
             return new Color(r, g, b, a);
         } else {
             let r = parseInt(string.substring(1, 3), 16);
             let g = parseInt(string.substring(3, 5), 16);
             let b = parseInt(string.substring(5, 7), 16);
-            let a = string.length === 9 ? parseInt(string.substring(7, 9), 16) : 255;
+            let a = string.length === 9 ? parseInt(string.substring(7, 9), 16) / 255 : 1;
             return new Color(r, g, b, a);
         }
     }
@@ -53,7 +53,8 @@ class Color {
      */
     unfade(channel, strength) {
         let out = structuredClone(this);
-        out[channel] = 255 - (255 - out[channel]) * (1 - strength);
+        const cap = (channel === "a") ? 1 : 255;
+        out[channel] = cap - (cap - out[channel]) * (1 - strength);
         return new Color(out.r, out.g, out.b, out.a);
     }
     /**
@@ -82,6 +83,6 @@ class Color {
      * @returns {string}
      */
     toString() {
-        return "#" + [this.r, this.g, this.b, this.a].map(x => Math.round(x).toString(16).padStart(2, "0")).join("");
+        return "#" + [this.r, this.g, this.b, this.a * 255].map(x => Math.round(x).toString(16).padStart(2, "0")).join("");
     }
 }

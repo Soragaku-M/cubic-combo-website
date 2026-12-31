@@ -7,6 +7,7 @@ class PersistentData {
     constructor() {
         // Put all your variables inside the constructor
         this.mapRoomsSeen = Object.fromEntries(Array.from(new Set(Object.keys(mapLocations).map(x => Math.floor(x / 32)))).map(n => [n, 0]));
+        this.incremental = Incremental.persistentData();
     }
     /**
      * Encodes a savefile.
@@ -40,12 +41,23 @@ class PersistentData {
      * @param {string} save The encoded savefile to load.
      */
     load(save) {
+        function overload(base, saved) {
+            if (typeof base === "object") {
+                let out = base;
+                for (let key in base) {
+                    out[key] = overload(base[key], saved[key]);
+                }
+                return out;
+            } else {
+                return saved ?? base;
+            }
+        }
         if (save === null || save === undefined) {
             return;
         }
         let parsedSave = PersistentData.decode(save);
         for (let key in parsedSave) {
-            this[key] = parsedSave[key];
+            this[key] = overload(this[key], parsedSave[key]);
         }
     }
 }

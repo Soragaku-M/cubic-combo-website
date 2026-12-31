@@ -9,6 +9,7 @@
   <body>
     <img id="cubicLogo" style="height: 50px; display: block;" onClick="enterRoom('entrance');" src="img\LogoLight.png">
     <!-- Node modules first -->
+    <script type="text/javascript" src="src/pseudo_node/break_eternity.js" defer></script>
     <script type="text/javascript" src="src/pseudo_node/lxn_color.js" defer></script>
     <script type="text/javascript" src="src/pseudo_node/lxn_matrix.js" defer></script>
     <script type="text/javascript" src="src/pseudo_node/lxn_vector.js" defer></script>
@@ -20,6 +21,11 @@
     <script type="text/javascript" src="src/persistent_data.js" defer></script>
 	  <script type="text/javascript" src="src/room_logic.js" defer></script>
     <script type="text/javascript" src="src/visuals.js" defer></script>
+    <!-- Keep the incremental together -->
+    <script type="text/javascript" src="src/rooms/incremental/global/main.js" defer></script>
+    <script type="text/javascript" src="src/rooms/incremental/soragaku/main.js" defer></script>
+    <script type="text/javascript" src="src/rooms/incremental/xhwzwka/main.js" defer></script>
+    <script type="text/javascript" src="src/rooms/incremental/alemaninc/main.js" defer></script>
     <!-- Then room scripts (which may refer to any of the previous, but not to each other )-->
     <script type="text/javascript" src="src/rooms/calendar.js" defer></script>
     <script type="text/javascript" src="src/rooms/holiday_spirit.js" defer></script>
@@ -67,6 +73,7 @@
   	  <span style="font-family: Verdana;">Just a reminder to bring extra clothing to school tommorow. - Soragaku-M</span>
       <p class="alemaninc">How about a map of the Newer OMCCDV World?</p>
       <button class="door" data-ext-destination="Map Room" data-int-destination="map"></button>
+      <button class="door" data-destination="Incremental"></button>
     </div>
     <div class="room" id="room_poem">
 	    <span class="cubicRandom"></span>
@@ -228,7 +235,10 @@
       <button id="linearSolverDecreaseSize">-</button>
       <button id="linearSolverCalculate">Calculate!</button>
       <button id="linearSolverIncreaseSize">+</button>
-      <div id="linearSolverOutput"></div>
+      <br>
+      <strong id="linearSolverOutput" class="alemaninc"></strong>
+    </div>
+    <div class="room" id="room_incremental">
     </div>
 	  <audio src="audio\C.mp3" id="noteC4"></audio>
 	  <audio src="audio\F.mp3" id="noteF4"></audio>

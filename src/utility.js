@@ -123,3 +123,36 @@ function playNote(note) {
 		document.getElementById("noteC5").play();
 	}
 }
+
+/**
+ * Retrieves the contents of a text file.
+ * @param {string} path The absolute path of the file.
+ * @returns {string}
+ */
+async function getFile(path) {
+	let file = await fetch(path);
+	let bytes = await file.bytes();
+	return new TextDecoder().decode(bytes).replaceAll("\r", "");
+}
+/**
+ * Formats a Decimal. Placeholder while I figure out a better way to do this.
+ * @param {Decimal} number The number to format.
+ * @param {number} precision The precision to use.
+ * @returns {string}
+ */
+function formatDecimal(number, precision = 2) {
+	if (number < 1e6) {
+		return number.toFixed(Math.max(precision - number.max(1).log10().floor().toNumber(), 0));
+	} else {
+		return formatDecimal(number.div(number.log10().floor().pow10()), precision) + "e" + number.log10().floor().toString()
+	}
+}
+/**
+ * Formats a normal number. Placeholder while I figure out a better way to do this.
+ * @param {number} number The number to format.
+ * @param {number} precision The precision to use.
+ * @returns {string}
+ */
+function formatNumber(number, precision = 2) {
+	return formatDecimal(new Decimal(number), precision);
+}
