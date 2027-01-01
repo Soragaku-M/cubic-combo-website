@@ -84,7 +84,8 @@ const Incremental = {
      * @returns {number}
      */
     cubicPointRate: function() {
-        return 10 ** this.levelArray().map(x => Math.log10(x + 1)).reduce((a, b) => a + b, 0) ** 2;
+        let globalLevel = this.globalLevel();
+        return (globalLevel + 1) * Math.pow(1.05, globalLevel);
     },
     /**
      * This is all the code that needs to run every frame for the global layer.
