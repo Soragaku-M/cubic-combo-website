@@ -22,6 +22,7 @@
 	  <script type="text/javascript" src="src/room_logic.js" defer></script>
     <script type="text/javascript" src="src/visuals.js" defer></script>
     <!-- Keep the incremental together -->
+	<script type="text/javascript" src="src/rooms/incremental/soragaku/OmegaNum.js" defer></script>
     <script type="text/javascript" src="src/rooms/incremental/global/main.js" defer></script>
     <script type="text/javascript" src="src/rooms/incremental/soragaku/main.js" defer></script>
     <script type="text/javascript" src="src/rooms/incremental/xhwzwka/main.js" defer></script>
@@ -35,6 +36,7 @@
     <script type="text/javascript" src="src/rooms/z_points.js" defer></script>
     <script type="text/javascript" src="src/rooms/ieee754.js" defer></script>
     <script type="text/javascript" src="src/rooms/multiplicator.js" defer></script>
+	<script type="text/javascript" src="src/rooms/puyo_calc.js" defer></script>
     <!-- Then initialize -->
     <script type="text/javascript" src="src/initialize.js" defer></script>
     <div class="room" id="room_entrance">
@@ -207,13 +209,19 @@
 		  <br>
 		  <p class="xhwzwka"><strong id="multiplicator_result"></strong></p><span class="cubicRandom"></span>
     </div>
-    <div class="room Soragaku-faded-BG" id="room_ordinal_timer_room"><span class="cubicRandom"></span>
-      <button class="Soragaku-BG door" data-destination="Calendar">Click here to go to Ordinal Timer Room</button><span class="cubicRandom"></span>
+   <div class="room Soragaku-faded-BG" id="room_ordinal_timer_room"><span class="cubicRandom"></span>
+      <button class="Soragaku-BG door" data-destination="Calendar"></button><span class="cubicRandom"></span>
       <p>Welcome to the Ordinal Timer Room!</p><span class="cubicRandom"></span>
       <p>One day timer from 0 to ω:</p><span class="cubicRandom"></span>
       <h1 style="font-family: sans-serif;"><span id="oneDay_zero_omega"></span></h1><span class="cubicRandom"></span>
       <p>One year timer from 0 to ω:</p><span class="cubicRandom"></span>
       <h1 style="font-family: sans-serif;"><span id="oneYear_zero_omega"></span></h1><span class="cubicRandom"></span>
+	  <button class="Soragaku-BG door" data-destination="Puyo Calculator"></button>
+    </div>
+	<div class="room" id="room_puyo_calculator"><span class="cubicRandom"></span>
+      <button class="Soragaku-BG door" data-destination="Ordinal Timer Room"></button><span class="cubicRandom"></span>
+	  <h2 style="text-align: center;" class="Soragaku">[WIP]Puyo Puyo Chain Calculator</h2>
+	  <div class="Soragaku-faded-BG"><table id="chainTableParameters"></table> Chain length: <span id="puyoChainLength"></span><button>+</button><button>-</button></div>
     </div>
     <div class="room" id="room_systemlink" style="font-family: 'Courier New', Courier, monospace;"><span class="cubicRandom"></span>
       <div id="systemlinkContainer"></div><span class="cubicRandom"></span>

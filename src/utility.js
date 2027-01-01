@@ -129,6 +129,7 @@ function playNote(note) {
  * @param {string} path The absolute path of the file.
  * @returns {string}
  */
+
 async function getFile(path) {
 	let file = await fetch(path);
 	let bytes = await file.bytes();
