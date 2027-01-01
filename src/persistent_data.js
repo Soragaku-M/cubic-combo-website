@@ -42,7 +42,9 @@ class PersistentData {
      */
     load(save) {
         function overload(base, saved) {
-            if (typeof base === "object") {
+            if (base instanceof OmegaNum) {
+                return new OmegaNum(saved) ?? base;
+            } else if (typeof base === "object") {
                 let out = base;
                 for (let key in base) {
                     out[key] = overload(base[key], saved[key]);

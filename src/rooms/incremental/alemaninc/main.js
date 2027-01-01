@@ -27,7 +27,27 @@ Incremental.alemaninc = {
          * This is all the code that needs to run as soon as this file is reached.
          */
         boot: async function() {
-            
+            let file = await getFile("src/rooms/incremental/alemaninc/data.txt");
+            let entities = file.split("\n\n");
+            function writeToObject(object, path, value) {
+                if (path.length === 0) {
+                    return value;
+                } else {
+                    let out = structuredClone(object ?? {});
+                    out[path[0]] = writeToObject(out[path[0]], path.slice(1), value);
+                    return out;
+                }
+            }
+            let database = {};
+            for (let entity of entities) {
+                let lines = entity.split("\n").map(x => x.split(" = "));
+                let out = {};
+                for (let lineNum = 2; lineNum < lines.length; lineNum++) {
+                    out = writeToObject(out, lines[lineNum][0].split("."), lines[lineNum][1]);
+                }
+                database = writeToObject(database, [lines[0][1], lines[1][1]], out);
+            }
+            Incremental.alemaninc.database = database;
         },
         /**
          * This is all the code that needs to wait until the Cubic Combo page is fully loaded before it can run.
@@ -55,44 +75,45 @@ Incremental.alemaninc = {
     entity: class {
         constructor() {
             this.id = "id";
+            this.name = "name";
         }
     },
     /**
      * Class for all the resources in the layer.
      */
-    resource: class {
+    get resource() {return class extends Incremental.alemaninc.entity {
         constructor() {
 
         }
-    },
+    }},
     /**
      * Class for all the worker occupations in the layer.
      */
-    job: class {
+    get job() {return class extends Incremental.alemaninc.entity {
         constructor() {
 
         }
-    },
+    }},
     /**
      * Class for all the buildings in the layer.
      */
-    building: class {
+    get building() {return class extends Incremental.alemaninc.entity {
         constructor() {
 
         }
-    },
+    }},
     /**
      * Class for all the research in the layer.
      */
-    research: class {
+    get research() {return class extends Incremental.alemaninc.entity {
         constructor() {
             
         }
-    },
+    }},
     /**
      * Class for all status effects (e.g. weather) in the layer that may be toggled on and off at arbitrary times.
      */
-    statusEffect: class {
+    get statusEffect() {return class extends Incremental.alemaninc.entity {
 
-    }
+    }}
 };
