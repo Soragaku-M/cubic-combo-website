@@ -24,9 +24,15 @@ Incremental.alemaninc = {
             return {};
         },
         /**
+         * This is all the code that needs to run as soon as this file is reached.
+         */
+        boot: async function() {
+            
+        },
+        /**
          * This is all the code that needs to wait until the Cubic Combo page is fully loaded before it can run.
          */
-        initialize: function() {
+        initialize: async function() {
             
         },
         /**
@@ -42,5 +48,51 @@ Incremental.alemaninc = {
         openTick: function() {
 
         }
+    },
+    /**
+     * General class for all the types of object in the layer.
+     */
+    entity: class {
+        constructor() {
+            this.id = "id";
+        }
+    },
+    /**
+     * Class for all the resources in the layer.
+     */
+    resource: class {
+        constructor() {
+
+        }
+    },
+    /**
+     * Class for all the worker occupations in the layer.
+     */
+    job: class {
+        constructor() {
+
+        }
+    },
+    /**
+     * Class for all the buildings in the layer.
+     */
+    building: class {
+        constructor() {
+
+        }
+    },
+    /**
+     * Class for all the research in the layer.
+     */
+    research: class {
+        constructor() {
+            
+        }
+    },
+    /**
+     * Class for all status effects (e.g. weather) in the layer that may be toggled on and off at arbitrary times.
+     */
+    statusEffect: class {
+
     }
 };

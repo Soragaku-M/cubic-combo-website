@@ -23,6 +23,22 @@ const Incremental = {
         };
     },
     /**
+     * Bootloads all layers.
+     */
+    boot: async function() {
+        for (let name of this.layerNames) {
+            await Incremental[name].globalLink.boot();
+        }
+    },
+    /**
+     * Initializes all layers.
+     */
+    initialize: async function() {
+        for (let name of this.layerNames) {
+            await Incremental[name].globalLink.initialize();
+        }
+    },
+    /**
      * Loads the HTML of all layers into the greater Cubic Combo.
      */
     render: async function() {

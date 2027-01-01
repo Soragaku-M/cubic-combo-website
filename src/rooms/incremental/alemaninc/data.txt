@@ -1,0 +1,58 @@
+type: resource
+id: food
+name: Food
+capacity: 1000
+description: TBD
+
+type: resource
+id: wood
+name: Wood
+capacity: 1000
+description: TBD
+
+type: resource
+id: stone
+name: Stone
+capacity: 1000
+description: TBD
+
+type: resource
+id: water
+name: Water
+capacity: 1000
+rate: 5
+description: TBD
+
+type: resource
+id: worker
+name: Worker
+description: TBD
+impacts:
+- resource.food.rate: -1
+- resource.water.rate: -1
+
+type: building
+id: hut
+name: Hut
+description: TBD
+costs:
+- wood: 20, 1.2
+- stone: 15, 1.2
+impacts:
+- resource.worker.max: 1
+
+type: job
+id: farmer
+name: Farmer
+description: TBD
+requires:
+- research.agriculture > 0
+impacts:
+- resource.food.rate = 2
+
+type: research
+id: agriculture
+name: Agriculture
+description: TBD
+costs:
+- food: 20

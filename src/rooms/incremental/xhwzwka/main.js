@@ -24,9 +24,15 @@ Incremental.xhwzwka = {
             return {};
         },
         /**
+         * This is all the code that needs to run as soon as this file is reached.
+         */
+        boot: async function() {
+            
+        },
+        /**
          * This is all the code that needs to wait until the Cubic Combo page is fully loaded before it can run.
          */
-        initialize: function() {
+        initialize: async function() {
             
         },
         /**
