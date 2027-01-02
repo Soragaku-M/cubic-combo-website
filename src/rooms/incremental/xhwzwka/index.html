@@ -1,1 +1,18 @@
-<p>xhwzwka's layer has not been created yet. Come back later to see what it will be!</p>
+<div class="xhwzwka">
+	<h2>You have <span id="xw_newpoints">0</span> newpoints.</h2>
+	<p>
+		Your current level is <b><span id="xw_level">0</span></b>.
+		<br>
+		Next level is at <b><span id="xw_nextLevel">10</span></b> newpoints.
+	</p>
+	
+	<button type="button" onclick="Incremental.xhwzwka.increment();">+1 newpoint</button>
+	<br>
+	<button type="button" id="xw_prestigeButton" onclick="Incremental.xhwzwka.prestige();">You need 100 newpoints before you can prestige!</button>
+</div>
+
+
+<div class="xhwzwka" id="xw_prestige" style="display: none;">
+	<h3>Prestige</h3>
+	<p>You have <b><span id="xw_prestigePoints">0</span></b> prestige points.</p>
+</div>
